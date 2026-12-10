@@ -37,7 +37,6 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", name = "nvim-treesitter" },
 	{ src = "https://github.com/kylechui/nvim-surround", name = "nvim-surround", version = vim.version.range("4.x") },
 	{ src = "https://github.com/MagicDuck/grug-far.nvim", name = "grug-far" },
-	{ src = "https://github.com/jake-stewart/multicursor.nvim", name = "multicursor" },
 	{ src = "https://github.com/Sang-it/fluoride", name = "fluoride" },
 	{ src = "https://github.com/stevearc/conform.nvim", name = "conform" },
 	{ src = "https://github.com/mfussenegger/nvim-lint", name = "nvim-lint" },

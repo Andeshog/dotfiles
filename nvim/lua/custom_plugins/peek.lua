@@ -43,7 +43,7 @@ function M.peek_definition()
 		end
 		local loc = vim.islist(result) and result[1] or result
 		local range = loc.targetRange or loc.range
-		local bufnr = vim.uri_to_bufnr(loc.targetUri or loc.uri)
+		local bufnr = vim.uri.to_buf(loc.targetUri or loc.uri)
 		vim.fn.bufload(bufnr)
 		local first, last, ft = definition_range(bufnr, range.start.line, range.start.character)
 		local lines = vim.api.nvim_buf_get_lines(bufnr, first, last + 1, false)

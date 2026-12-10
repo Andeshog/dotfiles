@@ -35,7 +35,8 @@ require("conform").setup({
 		if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
 			return
 		end
-		if require("multicursor-nvim").hasCursors() then
+		local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+		if #vim.api.nvim_buf_get_extmarks(bufnr, mc_ns, 0, -1, { limit = 1 }) > 0 then
 			return
 		end
 

@@ -417,7 +417,7 @@ local function show_help()
 		map("n", lhs, close, { buffer = buf, nowait = true, silent = true, desc = "Close cheatsheet" })
 	end
 
-	vim.api.nvim_create_autocmd("WinLeave", { buffer = buf, once = true, callback = close })
+	vim.api.nvim_create_autocmd("WinLeave", { buf = buf, once = true, callback = close })
 end
 
 table.insert(session_keymaps[#session_keymaps], { "n", "<leader>d?", show_help, "Show this cheatsheet" })

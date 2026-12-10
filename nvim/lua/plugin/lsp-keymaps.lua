@@ -16,7 +16,7 @@ local function switch_source_header(cmd)
 		if not uri or uri == "" then
 			return vim.notify("No corresponding file found", vim.log.levels.WARN)
 		end
-		vim.cmd[cmd](vim.fn.fnameescape(vim.uri_to_fname(uri)))
+		vim.cmd[cmd](vim.fn.fnameescape(vim.uri.to_fname(uri)))
 	end, bufnr)
 end
 

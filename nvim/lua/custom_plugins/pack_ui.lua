@@ -164,25 +164,6 @@ end
 function M.setup()
 	vim.api.nvim_create_user_command("Pack", M.open, { desc = "Plugin manager" })
 
-	local names = function(arg_lead)
-		local all = vim.tbl_map(function(plugin)
-			return plugin.spec.name
-		end, vim.pack.get(nil, { info = false }))
-
-		table.sort(all)
-		return vim.tbl_filter(function(name)
-			return name:lower():find(arg_lead:lower(), 1, true) ~= nil
-		end, all)
-	end
-
-	vim.api.nvim_create_user_command("PackUpdate", function(cmd)
-		vim.pack.update(#cmd.fargs > 0 and cmd.fargs or nil)
-	end, { nargs = "*", complete = names, desc = "Update plugins" })
-
-	vim.api.nvim_create_user_command("PackDel", function(cmd)
-		vim.pack.del(cmd.fargs)
-	end, { nargs = "+", complete = names, desc = "Delete plugins from disk" })
-
 	vim.keymap.set("n", "<leader>p", M.open, { desc = "Plugins" })
 end
 

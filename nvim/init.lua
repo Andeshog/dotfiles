@@ -33,7 +33,6 @@ require("plugin.dap")
 require("plugin.neotest")
 require("plugin.termite")
 require("plugin.blink")
-require("plugin.multicursor")
 require("plugin.treesitter")
 require("plugin.cmake")
 
