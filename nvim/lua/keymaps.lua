@@ -26,6 +26,45 @@ map("n", "<Esc>", function()
 	vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
 	vim.cmd("nohlsearch | echon ''")
 end, { desc = "Clear multicursors, search highlight + command line" })
+
+-- Leave a multicursor here and move the primary cursor [count] lines down/up
+local function add_cursor_vertical(motion)
+	return function()
+		if vim.v.cascading then
+			return -- mappings replay at every cursor; only the primary should add
+		end
+		local row, col = vim.pos.cursor(0):to_extmark()
+		vim.api.nvim_buf_set_extmark(0, mc_ns, row, col, {})
+		vim.cmd("normal! " .. vim.v.count1 .. motion)
+	end
+end
+map("n", "<C-Down>", add_cursor_vertical("j"), { desc = "Add cursor, move down" })
+map("n", "<C-Up>", add_cursor_vertical("k"), { desc = "Add cursor, move up" })
+
+-- Leave a multicursor on the word under the cursor and jump to its next/prev whole-word match
+local function add_cursor_match(flags)
+	return function()
+		if vim.v.cascading then
+			return
+		end
+		local word = vim.fn.expand("<cword>")
+		if word == "" then
+			return
+		end
+		local pat = [[\V\<]] .. vim.fn.escape(word, [[\]]) .. [[\>]]
+		local row, col = unpack(vim.fn.searchpos(pat, "bcnW")) -- start of current word
+		vim.api.nvim_buf_set_extmark(0, mc_ns, row - 1, col - 1, {})
+		vim.api.nvim_win_set_cursor(0, { row, col - 1 }) -- so a backward search skips this word
+		vim.fn.search(pat, flags)
+	end
+end
+map("n", "<C-n>", add_cursor_match("w"), { desc = "Add cursor, next match" })
+map("n", "<C-p>", add_cursor_match("bw"), { desc = "Add cursor, prev match" })
+
+map("n", "<leader>mf", function()
+	vim.bo.follow = not vim.bo.follow
+	vim.notify("Multicursor follow " .. (vim.bo.follow and "on" or "off"))
+end, { desc = "Toggle multicursor follow mode" })
 -- Neo-tree
 map("n", "<leader>o", "<cmd>Neotree reveal<cr>", { desc = "Reveal in Neo-tree", silent = true })
 map("n", "<leader>B", "<cmd>Neotree float buffers<cr>", { desc = "Buffer list (Neo-tree)", silent = true })
