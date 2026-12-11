@@ -28,7 +28,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("lsp-keymaps", {}),
 	callback = function(ev)
 		local opts = function(desc)
-			return { buffer = ev.buf, desc = desc }
+			return { buf = ev.buf, desc = desc }
 		end
 
 		local client = vim.lsp.get_client_by_id(ev.data.client_id)
@@ -40,7 +40,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		vim.keymap.set("n", "gd", fzf.lsp_definitions, opts("Go to definition"))
 		vim.keymap.set("n", "gD", fzf.lsp_declarations, opts("Go to declaration"))
 		vim.keymap.set("n", "gi", fzf.lsp_implementations, opts("Go to implementation"))
-		vim.keymap.set("n", "gr", fzf.lsp_references, opts("References"))
+		vim.keymap.set("n", "gr", fzf.lsp_references, vim.tbl_extend("force", opts("References"), { nowait = true }))
 		vim.keymap.set("n", "gy", fzf.lsp_typedefs, opts("Type definition"))
 		vim.keymap.set("n", "<leader>lF", fzf.lsp_finder, opts("LSP finder"))
 

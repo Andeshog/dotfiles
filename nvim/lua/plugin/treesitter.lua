@@ -11,6 +11,7 @@ require("nvim-treesitter").install({
 	"yaml",
 	"markdown",
 	"markdown_inline",
+	"diff",
 	"comment",
 	"doxygen",
 	"toml",

@@ -105,7 +105,7 @@ local function show(lines, title)
 	vim.wo[win].number = false
 	vim.wo[win].winbar = " " .. title
 
-	vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = buf, nowait = true, silent = true })
+	vim.keymap.set("n", "q", "<cmd>close<cr>", { buf = buf, nowait = true, silent = true })
 end
 
 function M.show(symbol)

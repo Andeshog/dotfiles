@@ -79,19 +79,16 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("FileType", {
 	group = group,
 	pattern = "msg",
+	-- ui2 fires FileType with the msg window current (:h ui2); extend its winhighlight
 	callback = function()
-		local ok, ui2 = pcall(require, "vim._core.ui2")
-		if not ok then
-			return
-		end
+		local hl = vim.wo.winhighlight
+		vim.wo.winhighlight = (hl ~= "" and hl .. "," or "") .. "Normal:NormalFloat,FloatBorder:FloatBorder"
+	end,
+})
 
-		local win = ui2.wins and ui2.wins.msg
-		if win and vim.api.nvim_win_is_valid(win) then
-			vim.api.nvim_set_option_value(
-				"winhighlight",
-				"Normal:NormalFloat,FloatBorder:FloatBorder",
-				{ scope = "local", win = win }
-			)
-		end
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+	group = group,
+	callback = function()
+		vim.hl.hl_op({ higroup = "Visual", timeout = 300 })
 	end,
 })

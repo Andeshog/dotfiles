@@ -143,7 +143,7 @@ function M.open()
 	render()
 
 	local map = function(lhs, fn)
-		vim.keymap.set("n", lhs, fn, { buffer = state.buf, nowait = true, silent = true })
+		vim.keymap.set("n", lhs, fn, { buf = state.buf, nowait = true, silent = true })
 	end
 
 	map("q", M.close)

@@ -414,7 +414,7 @@ local function show_help()
 	end
 
 	for _, lhs in ipairs({ "q", "<Esc>", "<CR>", "<leader>d?" }) do
-		map("n", lhs, close, { buffer = buf, nowait = true, silent = true, desc = "Close cheatsheet" })
+		map("n", lhs, close, { buf = buf, nowait = true, silent = true, desc = "Close cheatsheet" })
 	end
 
 	vim.api.nvim_create_autocmd("WinLeave", { buf = buf, once = true, callback = close })
@@ -444,7 +444,7 @@ local function set_buf_keymaps(bufnr)
 	end
 
 	each_keymap(function(km)
-		map(km[1], km[2], km[3], { buffer = bufnr, desc = "DAP: " .. km[4], silent = true })
+		map(km[1], km[2], km[3], { buf = bufnr, desc = "DAP: " .. km[4], silent = true })
 	end)
 
 	mapped_buffers[bufnr] = true
@@ -455,7 +455,7 @@ local function clear_buf_keymaps(bufnr)
 		each_keymap(function(km)
 			local modes = type(km[1]) == "table" and km[1] or { km[1] }
 			for _, mode in ipairs(modes) do
-				pcall(vim.keymap.del, mode, km[2], { buffer = bufnr })
+				pcall(vim.keymap.del, mode, km[2], { buf = bufnr })
 			end
 		end)
 	end
