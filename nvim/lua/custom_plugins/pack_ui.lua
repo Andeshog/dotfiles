@@ -62,7 +62,7 @@ local function render()
 	section("Active", active, "Title")
 	section("Unused", unused, #unused > 0 and "WarningMsg" or "Title")
 
-	table.insert(lines, "u update   U update all   d delete   r refresh   q close")
+	table.insert(lines, "u update   U update all   d delete   D delete unused   r refresh   q close")
 	table.insert(marks, { #lines - 1, 0, -1, "Comment" })
 
 	state.rows = rows
@@ -114,6 +114,24 @@ local function delete()
 	render()
 end
 
+local function delete_unused()
+	local _, unused = plugins()
+	if #unused == 0 then
+		return vim.notify("No unused plugins")
+	end
+
+	local names = vim.tbl_map(function(plugin)
+		return plugin.spec.name
+	end, unused)
+
+	if vim.fn.confirm("Delete from disk?\n" .. table.concat(names, ", "), "&Yes\n&No", 2) ~= 1 then
+		return
+	end
+
+	vim.pack.del(names)
+	render()
+end
+
 function M.open()
 	if state.win and vim.api.nvim_win_is_valid(state.win) then
 		return vim.api.nvim_set_current_win(state.win)
@@ -159,6 +177,7 @@ function M.open()
 		end
 	end)
 	map("d", delete)
+	map("D", delete_unused)
 end
 
 function M.setup()
